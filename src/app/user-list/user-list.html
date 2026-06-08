@@ -1,0 +1,31 @@
+<h2>User List</h2>
+
+<table *ngIf="userService.users.length > 0">
+
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let user of userService.users; let i = index">
+
+    <td>{{user.name}}</td>
+    <td>{{user.email}}</td>
+    <td>{{user.phone}}</td>
+
+    <td>
+      <button
+      (click)="userService.deleteUser(i)">
+      Delete
+      </button>
+    </td>
+
+  </tr>
+
+</table>
+
+<p *ngIf="userService.users.length === 0">
+  No Users Found
+</p>
